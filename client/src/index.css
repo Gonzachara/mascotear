@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 215 14% 23%;
+  --muted: 60 4.8% 95.9%;
+  --muted-foreground: 25 5.3% 44.7%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 215 14% 23%;
+  --card: 0 0% 100%;
+  --card-foreground: 215 14% 23%;
+  --border: 20 5.9% 90%;
+  --input: 20 5.9% 90%;
+  
+  /* Primary color - Pink/Red */
+  --primary: 0 81% 71%;
+  --primary-foreground: 0 0% 100%;
+  
+  /* Secondary color - Teal */
+  --secondary: 174 65% 55%;
+  --secondary-foreground: 0 0% 100%;
+  
+  /* Accent color - Yellow */
+  --accent: 42 100% 70%;
+  --accent-foreground: 0 0% 100%;
+  
+  /* Status colors */
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+  
+  --success: 120 61% 40%;
+  --success-foreground: 0 0% 98%;
+  
+  --warning: 45 93% 47%;
+  --warning-foreground: 0 0% 20%;
+  
+  --ring: 215 14% 23%;
+  --radius: 0.5rem;
+  
+  /* Chart colors */
+  --chart-1: 0 81% 71%;
+  --chart-2: 174 65% 55%;
+  --chart-3: 42 100% 70%;
+  --chart-4: 120 61% 40%;
+  --chart-5: 45 93% 47%;
+  
+  /* Sidebar colors */
+  --sidebar-background: 0 0% 100%;
+  --sidebar-foreground: 215 14% 23%;
+  --sidebar-primary: 0 81% 71%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 174 65% 55%;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-border: 20 5.9% 90%;
+  --sidebar-ring: 215 14% 23%;
+}
+
+.dark {
+  --background: 240 10% 3.9%;
+  --foreground: 0 0% 98%;
+  --muted: 240 3.7% 15.9%;
+  --muted-foreground: 240 5% 64.9%;
+  --popover: 240 10% 3.9%;
+  --popover-foreground: 0 0% 98%;
+  --card: 240 10% 3.9%;
+  --card-foreground: 0 0% 98%;
+  --border: 240 3.7% 15.9%;
+  --input: 240 3.7% 15.9%;
+  --primary: 0 81% 71%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 174 65% 55%;
+  --secondary-foreground: 0 0% 100%;
+  --accent: 42 100% 70%; 
+  --accent-foreground: 0 0% 20%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 0 0% 98%;
+  --success: 120 61% 50%;
+  --success-foreground: 0 0% 98%;
+  --warning: 45 93% 60%;
+  --warning-foreground: 0 0% 20%;
+  --ring: 240 4.9% 83.9%;
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-body antialiased bg-neutral-50 text-neutral-800;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+/* Custom styles for Petlink */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.swipe-card {
+  transition: transform 0.3s ease-out;
+}
+
+.swipe-left {
+  transform: translateX(-120%) rotate(-10deg);
+}
+
+.swipe-right {
+  transform: translateX(120%) rotate(10deg);
+}
+
+.active-tab::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: hsl(var(--primary));
+}
